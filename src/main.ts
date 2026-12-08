@@ -1,4 +1,5 @@
 import './style.css'
+import { inject } from '@vercel/analytics'
 import { LEVELS } from './levels.ts'
 import { parseLevel, trace, isSolved, solve, type Level } from './engine.ts'
 import { drawBoard, angleFor, COLORS, type ViewState } from './render.ts'
@@ -223,7 +224,10 @@ canvas.addEventListener('pointerdown', (e) => {
   }
 })
 
-$('btn-back').onclick = () => show('home')
+$('btn-back').onclick = () => // Vercel Web Analytics (page views). Only reports on the deployed site, not in local dev.
+inject()
+
+show('home')
 $('btn-undo').onclick = () => {
   const i = history.pop()
   if (i === undefined) return
@@ -250,7 +254,10 @@ $('btn-next').onclick = () => {
   if (levelIndex + 1 < LEVELS.length) startLevel(levelIndex + 1)
   else {
     win.classList.add('hidden')
-    show('home')
+    // Vercel Web Analytics (page views). Only reports on the deployed site, not in local dev.
+inject()
+
+show('home')
   }
 }
 $('btn-replay').onclick = () => startLevel(levelIndex)
@@ -275,7 +282,10 @@ $('btn-share').onclick = async () => {
 
 document.addEventListener('keydown', (e) => {
   if (game.classList.contains('hidden')) return
-  if (e.key === 'Escape') show('home')
+  if (e.key === 'Escape') // Vercel Web Analytics (page views). Only reports on the deployed site, not in local dev.
+inject()
+
+show('home')
   else if ((e.key === 'z' && (e.metaKey || e.ctrlKey)) || e.key === 'u') $('btn-undo').click()
   else if (e.key === 'r') $('btn-reset').click()
   else if (e.key === 'Enter' && !win.classList.contains('hidden')) $('btn-next').click()
@@ -355,5 +365,8 @@ function frame() {
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
+
+// Vercel Web Analytics (page views). Only reports on the deployed site, not in local dev.
+inject()
 
 show('home')
