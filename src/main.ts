@@ -13,7 +13,7 @@ const app = document.querySelector<HTMLDivElement>('#app')!
 app.innerHTML = `
   <section id="home" class="screen">
     <div class="home-inner">
-      <h1 class="logo">LUMEN</h1>
+      <h1 class="logo">GLINT</h1>
       <p class="tagline">Bend the light. Wake every crystal.</p>
       <div id="level-grid" class="level-grid"></div>
       <p class="footnote" id="total-stars"></p>
@@ -255,11 +255,11 @@ $('btn-next').onclick = () => {
 }
 $('btn-replay').onclick = () => startLevel(levelIndex)
 $('btn-share').onclick = async () => {
-  const text = `I lit up Lumen level ${levelIndex + 1} "${level.name}" in ${taps} taps ${'★'.repeat(lastWin.stars)}. Can you beat par ${PARS[levelIndex]}?`
+  const text = `I lit up Glint level ${levelIndex + 1} "${level.name}" in ${taps} taps ${'★'.repeat(lastWin.stars)}. Can you beat par ${PARS[levelIndex]}?`
   const url = location.origin + location.pathname
   try {
     if (navigator.share) {
-      await navigator.share({ title: 'Lumen', text, url })
+      await navigator.share({ title: 'Glint', text, url })
       return
     }
   } catch {

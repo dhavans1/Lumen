@@ -1,4 +1,4 @@
-# Lumen
+# Glint
 
 Bend the light. Wake every crystal. A neon, mobile-first logic puzzle for the browser.
 

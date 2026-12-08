@@ -1,3 +1,4 @@
+// key keeps the old name so existing progress survives the rename
 const KEY = 'lumen:v1'
 
 export interface Progress {

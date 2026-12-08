@@ -116,7 +116,7 @@ export const LEVELS: LevelDef[] = [
     ],
   },
   {
-    name: 'Lumen',
+    name: 'Radiance',
     map: [
       '\\..z*.',
       '......',

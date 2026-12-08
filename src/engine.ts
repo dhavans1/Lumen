@@ -1,4 +1,4 @@
-// Lumen core rules. Pure logic, no DOM, so it can be shared by the game and the level solver.
+// Glint core rules. Pure logic, no DOM, so it can be shared by the game and the level solver.
 
 export type Dir = 0 | 1 | 2 | 3 // right, down, left, up
 export const DX = [1, 0, -1, 0]
