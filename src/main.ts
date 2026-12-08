@@ -315,8 +315,9 @@ const now = () => performance.now() / 1000
 function layout() {
   if (!level) return
   const dpr = Math.min(window.devicePixelRatio || 1, 3)
-  const availW = boardWrap.clientWidth
-  const availH = boardWrap.clientHeight
+  const cs = getComputedStyle(boardWrap)
+  const availW = boardWrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+  const availH = boardWrap.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
   cellSize = Math.floor(Math.min(availW / level.w, availH / level.h, 96))
   const w = cellSize * level.w
   const h = cellSize * level.h
